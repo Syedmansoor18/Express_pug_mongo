@@ -1,0 +1,31 @@
+extends layout
+
+block content
+  h2 Edit Employee: #{employee.name}
+  form(action=`/employees/update/${employee._id}`, method="POST")
+    .form-group
+      label(for="employeeId") Employee ID:
+      input(type="text", id="employeeId", name="employeeId", value=employee.employeeId, required)
+    .form-group
+      label(for="name") Full Name:
+      input(type="text", id="name", name="name", value=employee.name, required)
+    .form-group
+      label(for="email") Email Address:
+      input(type="email", id="email", name="email", value=employee.email, required)
+    .form-group
+      label(for="phone") Phone Number:
+      input(type="tel", id="phone", name="phone", value=employee.phone, required)
+    .form-group
+      label(for="gender") Gender:
+      select(id="gender", name="gender", required)
+        option(value="Male" selected=employee.gender === 'Male') Male
+        option(value="Female" selected=employee.gender === 'Female') Female
+        option(value="Other" selected=employee.gender === 'Other') Other
+    .form-group
+      label(for="department") Department:
+      input(type="text", id="department", name="department", value=employee.department, required)
+    .form-group
+      label(for="location") Location:
+      input(type="text", id="location", name="location", value=employee.location, required)
+    .form-group.full-width
+      button(type="submit") Update Employee

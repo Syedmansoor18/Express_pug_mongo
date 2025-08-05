@@ -1,0 +1,16 @@
+extends layout
+
+block content
+  h2 Add New Student
+  form(action="/create", method="POST")
+    div
+      label(for="name") Name:
+      input(type="text", id="name", name="name", required)
+    div
+      label(for="age") Age:
+      input(type="number", id="age", name="age", required)
+    div
+      label(for="course") Course:
+      input(type="text", id="course", name="course", required)
+    div
+      button(type="submit") Add Student

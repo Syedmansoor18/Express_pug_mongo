@@ -1,0 +1,32 @@
+extends layout
+
+block content
+  h2 Add New Employee Record
+  form(action="/employees/create", method="POST")
+    .form-group
+      label(for="employeeId") Employee ID:
+      input(type="text", id="employeeId", name="employeeId", required)
+    .form-group
+      label(for="name") Full Name:
+      input(type="text", id="name", name="name", required)
+    .form-group
+      label(for="email") Email Address:
+      input(type="email", id="email", name="email", required)
+    .form-group
+      label(for="phone") Phone Number:
+      input(type="tel", id="phone", name="phone", required)
+    .form-group
+      label(for="gender") Gender:
+      select(id="gender", name="gender", required)
+        option(value="" disabled selected) -- Select Gender --
+        option(value="Male") Male
+        option(value="Female") Female
+        option(value="Other") Other
+    .form-group
+      label(for="department") Department:
+      input(type="text", id="department", name="department", required)
+    .form-group
+      label(for="location") Location:
+      input(type="text", id="location", name="location", value="Kadapa", required)
+    .form-group.full-width
+      button(type="submit") Add Employee
